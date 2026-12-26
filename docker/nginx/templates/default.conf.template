@@ -2,9 +2,10 @@
 # Le conteneur n'est joignable que par Traefik, qui termine TLS : aucun port publié.
 # /_profiler et /_wdt n'existent qu'en dev, et sont refusés ici par sécurité.
 # Limite de débit par IP (réelle, voir real_ip) sur les requêtes traitées par PHP ; fichiers statiques exclus.
-# Plusieurs personnes peuvent partager une IP (salle de classe) : à 15, une première visite simultanée du
-# catalogue fait environ 15 x (1 page + 9 miniatures à générer) = 150 requêtes, couvertes par burst=200 ;
-# puis 30 r/s, soit 2 requêtes par seconde et par personne.
+# Large car une classe entière (15 à 30 personnes) peut partager la même IP :
+# - burst=300 : première visite simultanée de 30 personnes, 30 x (1 page + 9 miniatures à générer) ;
+# - rate=30r/s : 5 r/s de recherche (plafond applicatif « recherche », 300 par minute) et 25 r/s de
+#   navigation. Les limites métier restent portées par l'application ; ceci n'arrête que les rafales.
 limit_req_zone $binary_remote_addr zone=php_par_ip:10m rate=30r/s;
 
 server {
@@ -74,7 +75,7 @@ server {
     }
 
     location ~ ^/index\.php(/|$) {
-        limit_req zone=php_par_ip burst=200 nodelay;
+        limit_req zone=php_par_ip burst=300 nodelay;
         limit_req_status 429;
 
         resolver 127.0.0.11 valid=10s;

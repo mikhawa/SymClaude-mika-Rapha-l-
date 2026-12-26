@@ -20,10 +20,10 @@ Aucune page HTML n'a de cache public : toutes gardent `Cache-Control: max-age=0,
 
 ### Limites de débit
 
-- Recherche (`?q=`, limiteur `recherche`) : 60 requêtes par minute et par IP, fenêtre glissante ; au-delà, 429 en texte brut avec `Retry-After`. Les listes sans `q` ne sont jamais limitées.
+- Recherche (`?q=`, limiteur `recherche`) : 300 requêtes par minute et par IP, fenêtre glissante ; au-delà, 429 en texte brut avec `Retry-After`. Les listes sans `q` ne sont jamais limitées.
 - Inscription (`inscription`, `inscription_invalide`) : voir `config/packages/framework.yaml`.
 - Clé de limiteur : `App\Service\CleLimiteur::depuisIp()` (IPv4 exacte, IPv6 réduite à son préfixe /64, IPv6 mappée IPv4 ramenée à l'IPv4, IP absente ou invalide = `inconnue`). Derrière un proxy, l'IP réelle suppose `SYMFONY_TRUSTED_PROXIES` correct.
-- `prod.conf` : `gzip_proxied any;` pour que la compression s'applique aussi derrière un proxy TLS (qui ajoute l'en-tête `Via`).
+- `default.conf.template` (préproduction) : `gzip_proxied any;` pour que la compression s'applique aussi derrière un proxy TLS (qui ajoute l'en-tête `Via`).
 
 ### gzip et BREACH : décision
 
