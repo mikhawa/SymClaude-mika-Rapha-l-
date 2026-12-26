@@ -8,7 +8,7 @@ Windows 11, Docker Desktop (WSL2), 12 cœurs logiques, PHP 8.5, nginx 1.27, Mari
 
 ## Ce que ce lot a changé
 
-Uniquement la configuration nginx (`docker/nginx/default.conf` pour le dev, `docker/nginx/prod.conf` gabarit de préproduction) :
+Uniquement la configuration nginx (`docker/nginx/default.conf` pour le dev, `docker/nginx/templates/default.conf.template` (ex-`prod.conf`) gabarit de préproduction) :
 
 1. **gzip** dans les deux : `gzip on`, `gzip_vary on`, niveau 5, `gzip_min_length 256`, types `text/css`, `text/plain`, `text/javascript`, `application/javascript`, `application/json`, `image/svg+xml` (+ `text/html`, compressé d'office par nginx : l'ajouter à `gzip_types` n'est pas nécessaire). `text/javascript` a été ajouté à la liste demandée : c'est le type que nginx 1.27 et AssetMapper émettent pour `.js` (mesuré en dev : `text/javascript`, en prod `application/javascript` d'après `mime.types` : les deux sont donc listés). Pas de brotli, pas de module externe.
 2. **`/assets/`, prod seulement** : `Cache-Control: public, max-age=31536000, immutable` (noms de fichiers avec hash AssetMapper), `try_files $uri =404`. Le dev est inchangé : AssetMapper sert déjà ses fichiers avec `immutable, max-age=604800`.
