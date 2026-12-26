@@ -60,9 +60,13 @@ RUN set -eux; \
 # Code possédé par root (non modifiable par l'application).
 COPY --from=build /var/www/html /var/www/html
 
-# Seuls dossiers inscriptibles. Ils existent dans l'image avec le bon propriétaire : un volume nommé
+# L'image de base laisse /var/www/html inscriptible par tous : retour à root, 755.
+# Seuls dossiers inscriptibles. var/cache doit le rester : VichUploader y écrit ses métadonnées au
+# premier usage (erreur 500 sinon). Ils existent dans l'image avec le bon propriétaire : un volume nommé
 # vide en hérite au premier démarrage.
 RUN set -eux; \
+    chown root:root /var/www/html; \
+    chmod 755 /var/www/html; \
     mkdir -p var/cache var/log var/share var/sessions public/uploads/products public/media; \
     chown -R app:app var public/uploads public/media
 

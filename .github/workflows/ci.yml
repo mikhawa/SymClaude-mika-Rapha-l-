@@ -133,6 +133,7 @@ jobs:
       DB_PASSWORD: factice
       DB_ROOT_PASSWORD: factice
       PROXY_CIDR: 172.16.0.0/24
+      PAIEMENT_FACTICE_AUTORISE: "false"
 
     steps:
       - name: Récupération du code

@@ -16,6 +16,10 @@ assets/vendor
 .env.*.local
 .env.dev
 .env.test
+config/secrets/prod/prod.decrypt.private.php
+**/*.sql
+**/*.sql.gz
+**/*.tar.gz
 .phpunit.cache
 phpunit.xml
 phpunit.dist.xml
