@@ -1,4 +1,4 @@
-# Stack Docker de développement
+a mise ne pré# Stack Docker de développement
 
 Stack de **développement uniquement** (`compose.yaml`, projet Compose `pipeaux`). Elle ne doit pas servir en préproduction ni en production : les mots de passe, `APP_SECRET` et les réglages PHP de `docker/php/` sont des valeurs de dev. La préproduction sera traitée dans `docs/devops/vps-preprod.md` (à rédiger, étape 13 de `PLAN.md`).
 
