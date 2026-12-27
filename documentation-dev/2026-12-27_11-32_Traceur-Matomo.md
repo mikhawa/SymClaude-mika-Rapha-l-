@@ -8,7 +8,7 @@
 | Agent | Niveau | Rôle / résultat |
 |-------|--------|-----------------|
 | session principale | opus | gabarits, test, contrôle dans Chromium, rédaction de la fiche |
-| verificateur | haiku | VERDICT_AGENT |
+| verificateur | haiku | suite complète, PHPStan et lints : OK |
 
 **Échecs et reprises** : le test de la page 404 a d'abord échoué (cache Twig de test périmé en `debug=false`), corrigé en vidant le cache de test. Un premier passage de `verificateur` a été arrêté pour cela, puis relancé.
 
@@ -35,7 +35,7 @@ Demande de l'utilisateur : mesurer l'audience de tout le site, administration co
 
 - Tests ciblés (`MesureAudienceTest`, `PagesErreurTest`) : 7 tests verts.
 - Chromium, accès à Matomo bloqué : accueil, catalogue puis retour arrière donnent une vue par page, sans doublon. La réception dans Matomo reste à constater.
-- `verificateur` : VERDICT_SUITE
+- `verificateur` : OK — 649 tests, 0 échec, 1 ignoré (voulu) ; PHPStan, `lint:container`, `lint:twig` et `lint:yaml` sans erreur.
 
 ## Mémoire
 
